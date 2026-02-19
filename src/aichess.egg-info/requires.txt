@@ -1,0 +1,9 @@
+playwright<2.0,>=1.50
+pyyaml<7.0,>=6.0
+typer<1.0,>=0.12
+rich<14.0,>=13.0
+pydantic<3.0,>=2.7
+
+[dev]
+pytest<9.0,>=8.0
+ruff<1.0,>=0.6

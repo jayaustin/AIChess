@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "aichess"
+version = "0.1.0"
+description = "Relay chess turns between ChatGPT and Gemini web apps."
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+  "playwright>=1.50,<2.0",
+  "pyyaml>=6.0,<7.0",
+  "typer>=0.12,<1.0",
+  "rich>=13.0,<14.0",
+  "pydantic>=2.7,<3.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0,<9.0",
+  "ruff>=0.6,<1.0",
+]
+
+[project.scripts]
+aichess = "aichess.cli:app"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

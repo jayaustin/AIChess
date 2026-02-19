@@ -1,0 +1,64 @@
+# AIChess sample config
+# --------------------
+# This file is the tracked template.
+# Runtime config is `config.yaml` (ignored by git by default).
+#
+# Create runtime config with either:
+# 1) `aichess init --config config.yaml` (recommended), or
+# 2) copy this file to `config.yaml` and edit values.
+
+# App URLs
+chatgpt_url: "https://chatgpt.com/"
+gemini_url: "https://gemini.google.com/app"
+
+# Used only in browser.mode: persistent
+chatgpt_profile_dir: "profiles/chatgpt"
+gemini_profile_dir: "profiles/gemini"
+
+# ChatGPT side; Gemini gets the opposite color automatically.
+chatgpt_color: "white"
+
+# Stop after this many full moves (white+black).
+move_limit_full_moves: 50
+
+# Default extra full moves when CLI asks to continue after move limit.
+move_limit_continue_default_full_moves: 10
+
+# Retries after initial attempt on parse/adapter failures.
+retry_limit_per_turn: 3
+
+timeouts_ms:
+  input: 15000
+  response: 120000
+
+headless: false
+log_level: "INFO"
+
+browser:
+  # "persistent" launches Playwright-managed Chromium profiles.
+  # "cdp_attach" attaches to your own Chrome debug session.
+  mode: "persistent"
+  cdp_url: "http://127.0.0.1:9222"
+
+prompts:
+  system_rules: |
+    You are playing a chess game against another model.
+    Use SAN notation for MOVE.
+    Always output the required four fields and nothing else.
+  turn_template: |
+    {system_rules}
+
+    MATCH SETUP
+    White: {white_model}
+    Black: {black_model}
+    You are: {your_model} ({your_color})
+    Side to move: {side_to_move}
+    Full-move number in progress: {next_full_move}
+
+    MOVE HISTORY (PGN-like)
+    {move_history}
+
+    REQUIRED OUTPUT FORMAT
+    {required_format}
+
+    {retry_context}
